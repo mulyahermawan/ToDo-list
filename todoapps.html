@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <title>TODO LIST APP</title>
+    <style>
+        :root {
+          /* Backgrounds */
+          --bg-primary: #FFFFFF;
+          --bg-secondary: #FFF0F6;
+          
+          /* Brand & Accents */
+          --color-primary: #E64980;   /* Vivid Pink */
+          --color-primary-hover: #C2255C;
+          --color-accent: #FF87B2;    /* Bubblegum */
+          
+          /* Typography */
+          --text-primary: #1F1218;
+          --text-secondary: #6E525E;
+          --text-on-primary: #FFFFFF;
+          
+          /* Borders */
+          --border-color: #FCC2D7;
+        }
+
+        * {
+            margin: 0;
+            padding:0;
+            /*border: 1px solid red;*/
+            text-decoration: none;
+            list-style: none;
+            box-sizing: border-box;
+            -webkit-box-sizing: border-box;
+        }
+        :focus {
+            outline: none;
+            
+        }
+        :hover {
+            color: var(--text-secondary);
+        }
+        body {
+            
+            width: 100vw;
+            height: 100vh;
+            background-color: #131313;
+            color: var(--color-accent);
+        }
+        .container {
+            width: 100%;
+            height: 100%;
+        }
+        .todolist-container {
+            margin: 50px auto;
+            padding: 20px;
+            
+            max-width: 450px;
+            max-height: auto;
+            
+        }
+        .todo-header {
+            margin: 1.2rem;
+        }
+        .todo-body {
+            margin: 1.2rem;
+            padding: 10px;
+        }
+        
+        
+        
+        form {
+            padding: 4px;
+            display: flex;
+            align-items: center;
+        }
+        button {
+            margin: 2px;
+            padding: 4px;
+            height: 26px;
+            width: 26px;
+            color: #fafafa;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            background-color: var(--color-accent);
+        }
+        button:hover {
+            
+            background-color: var(--color-primary);
+        }
+        .tambah {
+            width: 20%;
+            margin: 4px;
+            padding: 5px;
+            
+        }
+        .task-input {
+            width: 100%;
+            height: 26px;
+            
+        }
+        input {
+            height: 20px;
+            width: 100%;
+            padding: 2px;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer
+            outline: 2px;
+            border-radius: 5px;
+            display: grid;
+            outline: none;
+            appearance: none;
+            place-content: center;
+            color: #fefefe;
+            background-color: white;
+        }
+        input[type="checkbox"]:checked {
+            
+            border-radius: 5px;
+            color: #fefefe;
+            background-color: var(--color-accent);
+        }
+        input[type="checkbox"]::before {
+            content: "✓";
+            line-height: 1;
+            transform: scale(0);
+            transition: transform 0.15s ease;
+        }
+        input[type="checkbox"]:checked::before {
+            transform: scale(1);
+        }
+        input[type="checkbox"]:focus-visible {
+            outline: none;
+            outline-offset: 0;
+        }
+        
+        ul {
+            margin: 1rem 0;
+            padding: 0;
+            max-width: 440px;
+        }
+        li {
+            
+            margin: 10px 0;
+            padding-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            gap: 10px;
+        }
+        i {
+            color: #fefefe;
+        }
+        i:hover {
+            
+        }
+        .text-column {
+            width: 100%;
+            height: 20px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .grup-kiri {
+            width: 100%;
+            min-width: 0;
+            display: flex;
+            flex: 1;
+            align-items: center;
+            gap: 8px;
+            
+        }
+        .grup-tombol {
+            width: 20%;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 6px;
+        }
+        .input-edit {
+            width: 100%;
+            padding: 2px 4px;
+            
+        }
+        .selesai {
+            color: gray;
+            text-decoration: line-through;
+        }
+        .date {
+            padding: 5px;
+            font-size: 12px;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="container">
+        <div class="todolist-container">
+            
+            <div class="todo-header">
+                <h2>TO-DO LIST APPS</h2>
+            </div>
+            <div class="todo-body">
+                <form class="task-form" id="form-task">
+                    <input type="text" class="task-input" id="task-input" placeholder="Write a new task...." required/>  
+                    <button type="submit" class="tambah">Tambah</button>
+                </form>
+                <div class="todo-content">
+                    
+                    <ul class="daftar" id="task-list"></ul>
+                    
+                </div>
+            </div>
+            <div class="todo-footer">
+                
+            </div>
+            
+        </div>
+    </div>
+    
+    
+    <script>
+        
+        const formTugas = document.querySelector('#form-task');
+        const inputTugas = document.querySelector('#task-input');
+        const daftarTugas = document.querySelector('#task-list');
+        
+        
+        formTugas.addEventListener('submit', function(e){
+            e.preventDefault();
+            
+            
+            const teksTugas = inputTugas.value;
+            
+            const itemBaru = document.createElement('li');
+            const grupKiri = document.createElement('div')
+            grupKiri.classList.add('grup-kiri');
+            
+            const checkbox = document.createElement('input');
+            checkbox.type = "checkbox";
+            const textSpan = document.createElement('span');
+            textSpan.classList.add('text-column');
+            textSpan.textContent = teksTugas;
+            
+            
+            const grupTombol = document.createElement('div');
+            grupTombol.classList.add('grup-tombol');
+            const tombolEdit = document.createElement('button')
+            tombolEdit.innerHTML = '<i class="fa-solid fa-pen-to-square fa-lg"></i>'
+            const tombolHapus = document.createElement('button')
+            tombolHapus.innerHTML = '<i class="fa-solid fa-trash fa-lg"></i>'
+            const tombolBatal = document.createElement('button');
+            tombolBatal.innerHTML = '<i class="fa-solid fa-xmark fa-lg"></i>'
+            
+            
+            // date element
+            const dateNow = document.createElement('span');
+            dateNow.classList.add('date');
+            const date = new Date();
+            dateNow.textContent = date.toLocaleDateString("id-ID");
+            
+            // variable penanda status mode edit 
+            let sedangEdit = false;
+            let inputEdit = null;
+            
+            
+            function keluarModeEdit(){
+                inputEdit.replaceWith(textSpan);
+                tombolBatal.replaceWith(tombolHapus);
+                tombolEdit.innerHTML = '<i class="fa-solid fa-pen-to-square fa-lg"></i>';
+                sedangEdit = false;
+            }
+            
+            function simpanEdit(){
+                const newText = inputEdit.value.trim();
+                if(newText !== '') {
+                    textSpan.textContent = newText;
+                }
+                keluarModeEdit();
+            }
+            
+            function batalEdit(){
+                keluarModeEdit();
+            }
+            
+            // fungsi untuk memyimpan hasil edit
+            
+            
+            
+            tombolEdit.addEventListener('click', function(){
+                
+                
+                if(!sedangEdit) {
+                    inputEdit = document.createElement('input');
+                    inputEdit.type = "text";
+                    inputEdit.classList.add('input-edit');
+                    inputEdit.value = textSpan.textContent;
+                    
+                    textSpan.replaceWith(inputEdit);
+                    tombolHapus.replaceWith(tombolBatal);
+                    inputEdit.focus();
+                    tombolEdit.innerHTML = '<i class="fa-solid fa-check fa-lg"></i>';
+                    sedangEdit = true;
+                    
+                } else {
+                    simpanEdit();
+                }
+                    
+                    
+            });
+            
+            checkbox.addEventListener('change', function(){
+                textSpan.classList.toggle('selesai', checkbox.checked);
+            });
+            
+            tombolBatal.addEventListener('click', batalEdit);
+            tombolHapus.addEventListener('click', function(){
+                itemBaru.remove();
+            });
+            
+            
+            
+            grupKiri.append(checkbox, textSpan);
+            grupTombol.append(tombolEdit, tombolHapus);
+            itemBaru.append(grupKiri, dateNow, grupTombol);
+            daftarTugas.append(itemBaru);
+            
+            
+            
+            inputTugas.value = "";
+        });
+        
+        
+        
+        
+    </script>
+</body>
+</html>

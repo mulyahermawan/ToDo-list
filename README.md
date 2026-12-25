@@ -22,3 +22,5 @@ setiap tugas menampilkan tanggal pembuatan (format id-ID).
 palet warna kustom via CSS variables (pink vivid, bubblegum, dll).
 ## 📱 Responsif 
 layout menyesuaikan lebar layar dengan max-width container.
+
+![repobeats analytics](https://repobeats.axiom.co/api/embed/055e3d5519e5c73d86bea1524bd69a833b23e816.svg "Repobeats analytics image")
